@@ -858,7 +858,10 @@ describe("searchGitHubIssues", () => {
 });
 
 describe("repository digest GitHub queries", () => {
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
 
   it("maps repository autocomplete results", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
@@ -891,6 +894,8 @@ describe("repository digest GitHub queries", () => {
   });
 
   it("maps the five newest open repository issues with concise summaries", async () => {
+    vi.setSystemTime(new Date("2026-09-01T00:00:00Z"));
+
     const issues = Array.from({ length: 6 }, (_, index) =>
       githubIssue({
         number: index + 1,
